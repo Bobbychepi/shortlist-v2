@@ -9,21 +9,24 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StatCard from "@/components/UI/StatCard";
 import ScoreStatusBadge from "@/components/UI/ScoreStatusBadge";
-import ScoreTimeline from "@/components/UI/ScoreTimeline";
+import dynamic from "next/dynamic";
+const ScoreTimeline = dynamic(() => import("@/components/UI/ScoreTimeline"), {
+  loading: () => <div className="min-h-80 rounded-2xl bg-[#0e0f1d] lg:col-span-3" aria-label="Loading score chart" />,
+});
 import EmptyDashboard from "@/components/UI/EmptyDashboard";
 import { formatShortDate } from "@/lib/date";
 import {
-  getAnalysisHistory,
-  getLatestAnalysis,
+  clearAnalysisStorage,
   setLatestAnalysis,
 } from "@/lib/analysis-storage";
+import { useAnalysisHistory } from "@/lib/use-analysis-history";
 import type { AnalysisResult } from "@/types/analysis";
 
 export default function DashboardPage() {
   const router = useRouter();
 
-  const [history] = useState<AnalysisResult[]>(getAnalysisHistory);
-  const [latestResult] = useState<AnalysisResult | null>(getLatestAnalysis);
+  const { history, latestResult, userId } = useAnalysisHistory();
+  const [showAll, setShowAll] = useState(false);
 
   const totalAnalyses = history.length;
 
@@ -62,12 +65,13 @@ export default function DashboardPage() {
     () =>
       [...history]
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-        .slice(0, 5),
-    [history]
+        .slice(0, showAll ? 50 : 5),
+    [history, showAll]
   );
 
   function openAnalysis(result: AnalysisResult) {
-    setLatestAnalysis(result);
+    if (!userId) return;
+    setLatestAnalysis(result, userId);
     router.push("/results");
   }
 
@@ -99,6 +103,8 @@ export default function DashboardPage() {
               New Analysis
             </button>
           </div>
+
+          {history.length > 0 && <button type="button" className="text-sm text-white/60 hover:text-white" onClick={() => { if (userId && window.confirm("Delete all saved reports for this account in this browser?")) clearAnalysisStorage(userId); }}>Clear saved reports</button>}
 
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard label="Total Analyses" value={`${totalAnalyses}`} sub="Saved in browser storage" color="#818cf8" />
@@ -154,16 +160,17 @@ export default function DashboardPage() {
 
                       <button
                         type="button"
-                        disabled
-                        className="group flex w-full cursor-not-allowed items-center gap-3 rounded-xl p-3 text-left opacity-50 transition-colors"
-                        title="Coming soon"
+                        disabled={!latestResult}
+                        onClick={() => router.push("/results")}
+                        className="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors"
+                        title="Open report to print or save as PDF"
                       >
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#a78bfa18] text-[#a78bfa]">
                           <Download className="h-4 w-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm text-white">Download report PDF</p>
-                          <p className="text-xs text-white/30">Coming soon</p>
+                          <p className="text-xs text-white/30">Print or save as PDF</p>
                         </div>
                         <ChevronRight className="h-3.5 w-3.5 text-white/20" />
                       </button>
@@ -176,8 +183,8 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between border-b border-white/6 px-6 py-4">
                   <p className="text-base font-semibold text-white">Recent Analyses</p>
 
-                  <button type="button" className="text-xs text-indigo-400 transition-colors hover:text-indigo-300">
-                    View all
+                  <button type="button" onClick={() => setShowAll(!showAll)} className="text-xs text-indigo-400 transition-colors hover:text-indigo-300">
+                    {showAll ? "Show recent" : "View all"}
                   </button>
                 </div>
 

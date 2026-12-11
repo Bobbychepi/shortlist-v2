@@ -1,22 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { motion } from "motion/react";
-import { Download, PenLine, RotateCcw, Share2, X } from "lucide-react";
+import { Download, PenLine, RotateCcw, X } from "lucide-react";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { getLatestAnalysis } from "@/lib/analysis-storage";
-import { AnalysisResult } from "@/types/analysis";
+import { useAnalysisHistory } from "@/lib/use-analysis-history";
 import { getScoreColor } from "@/lib/score";
 import CircularProgress from "@/components/UI/CircularProgress";
 import { formatDate } from "@/lib/date";
 
 export default function ResultsPage() {
-  const [latestResult] = useState<AnalysisResult | null>(() =>
-    getLatestAnalysis()
-  );
+  const { latestResult } = useAnalysisHistory();
 
   if (!latestResult) {
     return (
@@ -79,17 +75,8 @@ export default function ResultsPage() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] px-3 py-2 text-xs text-white/40 cursor-not-allowed"
-              title="Coming soon"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              Share
-            </button>
-
-            <button
-              type="button"
-              className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] px-3 py-2 text-xs text-white/40 cursor-not-allowed"
-              title="Coming soon"
+              className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] px-3 py-2 text-xs text-white/40 hover:text-white"
+              onClick={() => window.print()}
             >
               <Download className="h-3.5 w-3.5" />
               Export PDF
@@ -115,8 +102,7 @@ export default function ResultsPage() {
             <div className="mb-8">
               <h2 className="text-lg font-semibold">Overall Scores</h2>
               <p className="mt-1 text-sm text-white/35">
-                These results reflect your latest processed resume and job
-                match.
+                AI estimates can be inaccurate and do not guarantee an interview. Review suggestions before using them.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -148,8 +134,8 @@ export default function ResultsPage() {
               <h2 className="mb-5 text-lg font-semibold">Section Scores</h2>
               <div className="space-y-4">
                 {latestResult.sectionScores.length > 0 ? (
-                  latestResult.sectionScores.map((section) => (
-                    <div key={section.name}>
+                  latestResult.sectionScores.map((section, index) => (
+                    <div key={`${section.name}-${index}`}>
                       <div className="mb-1.5 flex justify-between gap-4">
                         <div>
                           <p className="text-sm font-medium">{section.name}</p>
@@ -191,9 +177,9 @@ export default function ResultsPage() {
               <h2 className="mb-5 text-lg font-semibold">Keyword Match</h2>
               {latestResult.keywords.length > 0 ? (
                 <div className="grid grid-cols-2 gap-3">
-                  {latestResult.keywords.map((keyword) => (
+                  {latestResult.keywords.map((keyword, index) => (
                     <div
-                      key={keyword.kw}
+                      key={`${keyword.kw}-${index}`}
                       className={`rounded-xl border p-3 ${
                         keyword.found
                           ? "border-emerald-500/20 bg-emerald-500/5"

@@ -3,8 +3,8 @@ import { BarChart, Target, Search, Lightbulb, TrendingUp, Layout } from "lucide-
 export const features = [
   {
     icon: BarChart,
-    title: "Beat ATS Filters",
-    desc: "See exactly how applicant tracking systems interpret your resume. Detect formatting issues, missing sections, and parsing errors before your application is automatically rejected.",
+    title: "Resume Readability",
+    desc: "Get an AI estimate of your resume?s readability and section quality based on extracted text. Actual applicant tracking systems may score it differently.",
     color: "#6366f1",
   },
   {

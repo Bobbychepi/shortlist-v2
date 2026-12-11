@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Sparkles, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import Brand from "@/components/UI/Brand";
 import Link from "next/link";
 import { useAuth, UserButton } from "@clerk/nextjs";
 
@@ -37,15 +38,7 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="bg-primary flex h-7 w-7 items-center justify-center rounded-lg">
-            <Sparkles className="h-4 w-4 text-white" />
-          </div>
-
-          <span className="text-lg font-semibold tracking-tight text-white">
-            Shortlist
-          </span>
-        </Link>
+        <Brand />
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((item) => (
@@ -92,6 +85,8 @@ export default function Navbar() {
         </div>
 
         <button
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
           className="text-white/60 transition-colors hover:text-white md:hidden"
           onClick={() => setMenuOpen((prev) => !prev)}
         >

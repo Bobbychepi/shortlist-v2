@@ -1,8 +1,4 @@
-"use client";
-
-import { motion } from "motion/react";
 import { Award, CheckCircle, Shield, Sparkles } from "lucide-react";
-import { fadeUp } from "@/lib/animations/fadeUp";
 import CircularProgress from "../UI/CircularProgress";
 import SkillTag from "../UI/SkillTag";
 
@@ -42,13 +38,9 @@ const keywords = [
 
 export default function AnalysisPreview() {
   return (
-    <section className="py-24">
+    <section id="AnalysisPreview" className="scroll-mt-20 py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
+        <div
           className="mb-16 text-center"
         >
           <p className="mb-4 text-xs font-medium uppercase tracking-widest text-indigo-400">
@@ -63,13 +55,9 @@ export default function AnalysisPreview() {
             <br />
             <span className="text-white/40">not guesswork.</span>
           </h2>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
           className="overflow-hidden rounded-3xl border border-white/[0.07] bg-card"
           style={{
             boxShadow:
@@ -123,24 +111,16 @@ export default function AnalysisPreview() {
                 </p>
 
                 <div className="space-y-3">
-                  {sections.map((section, index) => (
+                  {sections.map((section) => (
                     <div key={section.name} className="flex items-center gap-3">
                       <span className="w-24 text-xs text-white/50">
                         {section.name}
                       </span>
 
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/8">
-                        <motion.div
+                        <div
                           className="h-full rounded-full"
                           style={{ backgroundColor: section.color }}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${section.score}%` }}
-                          viewport={{ once: true }}
-                          transition={{
-                            duration: 0.8,
-                            ease: "easeOut",
-                            delay: index * 0.07,
-                          }}
                         />
                       </div>
 
@@ -263,7 +243,7 @@ export default function AnalysisPreview() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

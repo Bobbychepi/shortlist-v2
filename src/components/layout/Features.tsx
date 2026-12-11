@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
-import { fadeUp } from "@/lib/animations/fadeUp";
 import { features } from "@/constants/features";
 
 export default function Features() {
@@ -11,11 +7,7 @@ export default function Features() {
       className="py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+        <div
           className="mb-16 text-center"
         >
           <p className="mb-4 text-xs font-medium uppercase tracking-widest text-indigo-400 cursor-default">
@@ -36,23 +28,12 @@ export default function Features() {
             One analysis gives you a complete picture of where you stand and
             exactly what to do next.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => (
-            <motion.div
+          {features.map((feature) => (
+            <div
               key={feature.title}
-              custom={index}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              whileHover={{
-                y: -3,
-                transition: {
-                  duration: 0.1,
-                },
-              }}
               className="group relative cursor-default rounded-2xl border border-white/[0.07] bg-card p-6"
               style={{
                 boxShadow:
@@ -92,7 +73,7 @@ export default function Features() {
                   background: `radial-gradient(circle at 30% 40%, ${feature.color}08, transparent 60%)`,
                 }}
               />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

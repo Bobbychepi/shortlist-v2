@@ -1,15 +1,15 @@
 export const faqs = [
   {
     q: "What resume formats do you support?",
-    a: "We support PDF and DOCX files up to 10MB. Image-heavy or scanned resumes may be less accurate.",
+    a: "We support PDF and DOCX files up to 10MB. Image-only or scanned PDFs are not supported.",
   },
   {
     q: "How does the ATS score work?",
-    a: "Shortlist checks resume structure, readability, formatting, keyword match, and section quality to estimate how well your resume may perform in applicant tracking systems.",
+    a: "Shortlist uses extracted resume text to estimate readability, keyword match, and section quality. It does not inspect visual layout or reproduce an employer?s ATS, and scores do not predict hiring outcomes.",
   },
   {
     q: "Is my resume data private?",
-    a: "Yes. Your resume and job description are only used to generate your analysis. You can delete your data from your account.",
+    a: "Resume text and the job description are sent to Groq to generate feedback. Reports are saved in this browser for your signed-in account, not synced across devices. You can clear saved reports from the dashboard. Avoid uploading sensitive information you do not want processed.",
   },
   {
     q: "Can I test one resume against multiple jobs?",
@@ -21,6 +21,6 @@ export const faqs = [
   },
   {
     q: "Is Shortlist free?",
-    a: "Yes. The free plan includes limited resume analyses. Paid plans unlock more reports, rewrites, and history.",
+    a: "Yes. Shortlist is free to use, with no paid plans or subscription. Temporary request limits may apply to keep the service available.",
   },
 ] as const;

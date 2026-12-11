@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { CheckCircle } from "lucide-react";
 import { fadeUp } from "@/lib/animations/fadeUp";
@@ -25,15 +26,15 @@ export default function Pricing() {
             className="mb-4 text-4xl font-bold text-white md:text-5xl"
             style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}
           >
-            Simple, transparent pricing.
+            Free to use.
           </h2>
 
           <p className="text-lg text-white/50">
-            No hidden fees. Cancel anytime.
+            No paid plans. No subscription.
           </p>
         </motion.div>
 
-        <div className="grid items-start gap-5 md:grid-cols-3">
+        <div className="mx-auto grid max-w-lg items-start gap-5">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -98,7 +99,7 @@ export default function Pricing() {
                         : "text-white/30"
                     }`}
                   >
-                    /{plan.period}
+                    {plan.period}
                   </span>
                 </div>
 
@@ -140,15 +141,15 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <button
-                className={`w-full rounded-xl py-3 text-sm font-medium transition-all duration-200 ${
+              <Link href="/analyze"
+                className={`block w-full rounded-xl py-3 text-center text-sm font-medium transition-all duration-200 ${
                   plan.highlighted
                     ? "bg-white text-indigo-600 hover:bg-white/90"
                     : "border border-white/8 bg-muted text-white hover:bg-white/10"
                 }`}
               >
                 {plan.cta}
-              </button>
+              </Link>
             </motion.div>
           ))}
         </div>

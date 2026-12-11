@@ -1,73 +1,22 @@
-"use client";
+import Link from "next/link";
+import Brand from "@/components/UI/Brand";
 
-import { Sparkles } from "lucide-react";
-
-const links = {
-  Product: ["Features", "Pricing", "Changelog", "Roadmap"],
-  Resources: ["Documentation", "Blog", "Sample Report", "Help Center"],
-  Company: ["About", "Careers", "Privacy", "Terms"],
-};
+const links = [
+  { label: "Features", href: "/#features" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Sample report", href: "/#AnalysisPreview" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Dashboard", href: "/dashboard" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/6 py-16">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-12 grid gap-12 md:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <div className="mb-4 flex items-center gap-2">
-              <div className="bg-primary flex h-7 w-7 items-center justify-center rounded-lg">
-                <Sparkles className="h-4 w-4 text-white" />
-              </div>
-
-              <span
-                className="text-lg font-semibold text-white"
-                style={{
-                  fontFamily: "'Bricolage Grotesque', sans-serif",
-                }}
-              >
-                Shortlist
-              </span>
-            </div>
-
-            <p className="text-sm leading-relaxed text-white/35">
-              AI-powered resume analysis that helps you get shortlisted, not
-              overlooked.
-            </p>
-          </div>
-
-          {/* Links */}
-          {Object.entries(links).map(([category, items]) => (
-            <div key={category}>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-white/30">
-                {category}
-              </p>
-
-              <ul className="space-y-3">
-                {items.map((item) => (
-                  <li key={item}>
-                    <a
-                      href="#"
-                      className="text-sm text-white/45 transition-colors hover:text-white/80"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
-          <p className="text-xs text-white/25">
-            © 2026 Shortlist. All rights reserved.
-          </p>
-
-          <p className="text-xs text-white/20">
-            Built for job seekers, by people who have been there.
-          </p>
-        </div>
+    <footer className="border-t border-white/6 py-12 print:hidden">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 md:flex-row md:justify-between">
+        <div><Brand /><p className="mt-4 max-w-sm text-sm text-white/50">AI-powered resume feedback. Free to use.</p></div>
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-6">
+          {links.map((link) => <Link key={link.href} href={link.href} className="text-sm text-white/60 hover:text-white">{link.label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

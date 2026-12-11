@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowRight, Brain, CheckCircle, FileText, RotateCcw, Upload, Zap } from "lucide-react";
@@ -14,6 +15,7 @@ import { UploadedFile } from "@/types/analysis";
 
 export default function AnalyzePage() {
   const router = useRouter();
+  const { userId } = useAuth();
 
   const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [jobDesc, setJobDesc] = useState("");
@@ -63,6 +65,8 @@ export default function AnalyzePage() {
   );
 
   async function runAnalysis() {
+    if (isAnalyzing) return;
+    if (!userId) { router.push("/sign-in"); return; }
     const trimmedJobDesc = jobDesc.trim();
 
     if (!uploadedFile) {
@@ -88,6 +92,7 @@ export default function AnalyzePage() {
       const response = await fetch("/api/analyze", {
         method: "POST",
         body: formData,
+        signal: AbortSignal.timeout(55_000),
       });
 
       const result = (await response.json()) as AnalysisResult | { error?: string };
@@ -96,12 +101,12 @@ export default function AnalyzePage() {
         throw new Error("error" in result && result.error ? result.error : "Analysis failed. Please try again.");
       }
 
-      saveAnalysis(result as AnalysisResult);
+      saveAnalysis(result as AnalysisResult, userId);
       setCompletedSteps([0, 1, 2, 3, 4]);
       setAnalysisStep(analyzeSteps.length - 1);
       router.push("/results");
     } catch (error) {
-      setApiError(error instanceof Error ? error.message : "Analysis failed. Please try again.");
+      setApiError(error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError") ? "Analysis took too long. Please try again." : error instanceof SyntaxError ? "The service is unavailable. Please try again." : error instanceof Error ? error.message : "Analysis failed. Please try again.");
       setIsAnalyzing(false);
       setAnalysisStep(-1);
       setCompletedSteps([]);
@@ -192,6 +197,10 @@ export default function AnalyzePage() {
                 }}
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDrop}
+                role={uploadedFile ? undefined : "button"}
+                tabIndex={uploadedFile ? undefined : 0}
+                aria-label="Choose resume file"
+                onKeyDown={(event) => { if (!uploadedFile && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); fileRef.current?.click(); } }}
                 onClick={() => !uploadedFile && fileRef.current?.click()}
                 className={`relative min-h-65 overflow-hidden rounded-2xl border-2 border-dashed transition ${
                   uploadedFile
@@ -266,6 +275,8 @@ export default function AnalyzePage() {
               <p className="ml-8 text-xs text-white/35">Add the role requirements so Shortlist can compare properly.</p>
 
               <textarea
+                aria-label="Job description"
+                maxLength={6000}
                 value={jobDesc}
                 onChange={(event) => setJobDesc(event.target.value)}
                 placeholder="Paste the full job description here..."
@@ -276,7 +287,9 @@ export default function AnalyzePage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-white/[0.07] bg-[#0e0f1d] p-5">
+          <p className="text-xs text-white/50">Your resume text and job description are sent to Groq for AI analysis. Reports are stored in this browser for your account. AI feedback may contain mistakes; review it before applying.</p>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center justify-between rounded-2xl border border-white/[0.07] bg-[#0e0f1d] p-5">
             <div>
               <h3 className="font-semibold">{canAnalyze ? "Ready to analyze!" : "Complete both steps above"}</h3>
 
@@ -305,7 +318,7 @@ export default function AnalyzePage() {
           </div>
 
           {apiError && (
-            <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-100">
+            <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-100">
               {apiError}
             </div>
           )}

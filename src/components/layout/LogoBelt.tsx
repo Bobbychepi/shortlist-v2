@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
-
 const companies = [
   "Google",
   "Microsoft",
@@ -45,14 +41,8 @@ export default function LogoBelt() {
       </div>
 
       <div className="overflow-hidden">
-        <motion.div
-          className="flex w-max items-center gap-12"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            duration: 22,
-            ease: "linear",
-            repeat: Infinity,
-          }}
+        <div
+          className="company-marquee flex w-max items-center gap-12"
         >
           {[...companies, ...companies].map((company, index) => (
             <span
@@ -65,7 +55,7 @@ export default function LogoBelt() {
               {company}
             </span>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

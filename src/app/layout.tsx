@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   description:
     "AI-powered resume analyzer that helps you get shortlisted.",
   icons: {
-    icon: "/icon"
+    icon: { url: "/shortlist-dc57afcf87.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48 64x64" },
+    shortcut: "/shortlist-dc57afcf87.ico"
   }
 };
 

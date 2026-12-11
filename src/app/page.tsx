@@ -1,4 +1,4 @@
-"use client"
+
 
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/layout/Hero";
@@ -6,7 +6,6 @@ import LogoBelt from "@/components/layout/LogoBelt";
 import Features from "@/components/layout/Features";
 import HowItWorks from "@/components/layout/HowItWorks";
 import AnalysisPreview from "@/components/layout/AnalysisPreview";
-import Testimonials from "@/components/layout/Testimonials";
 import Footer from "@/components/layout/Footer";
 import Pricing from "@/components/UI/Pricing";
 import FAQ from "@/components/layout/FAQ";
@@ -25,7 +24,6 @@ export default function App() {
         <Features />
         <HowItWorks />
         <AnalysisPreview />
-        <Testimonials />
         <Pricing />
         <FAQ />
         <CTASection />

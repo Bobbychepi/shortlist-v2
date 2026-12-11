@@ -164,3 +164,17 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
+@media print {
+  header, footer, button, a[href="/analyze"] { display: none !important; }
+  main, section, main div { background: white !important; color: black !important; box-shadow: none !important; }
+  main p, main span, main h1, main h2, main h3 { color: black !important; }
+  section { padding-top: 0 !important; }
+  main div { opacity: 1 !important; transform: none !important; }
+}
+
+.company-marquee { animation: company-scroll 40s linear infinite; }
+@keyframes company-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
